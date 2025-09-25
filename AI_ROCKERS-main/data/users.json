@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S001",
+    "username": "rahul",
+    "password": "password123",
+    "name": "Rahul Singh",
+    "class": "8A",
+    "avatar": "RS"
+  },
+  {
+    "id": "S002",
+    "username": "ananya",
+    "password": "password123",
+    "name": "Ananya Patel",
+    "class": "9B",
+    "avatar": "AP"
+  },
+  {
+    "id": "S003",
+    "username": "vikram",
+    "password": "password123",
+    "name": "Vikram Mehta",
+    "class": "7C",
+    "avatar": "VM"
+  }
+]
