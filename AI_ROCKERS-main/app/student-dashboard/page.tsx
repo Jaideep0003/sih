@@ -1025,7 +1025,7 @@ function StudentDashboardPage() {
                   <AchievementCard
                     title="Consistent Learner"
                     description="Maintain a 7-day learning streak"
-.                    icon={<Clock size={18} />}
+                    icon={<Clock size={18} />}
                     isUnlocked={badges.find(b => b.id === "streak-silver")?.isUnlocked || false}
                     progress={7}
                     maxProgress={7}

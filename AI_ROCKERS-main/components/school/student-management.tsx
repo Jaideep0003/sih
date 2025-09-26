@@ -5,7 +5,7 @@ import {
   Check,
   ChevronDown,
   Edit,
-  Key, // This was the missing import
+  Key,
   Loader2,
   MoreHorizontal,
   Plus,
@@ -15,20 +15,8 @@ import {
   X
 } from "lucide-react"
 import { StudentCredentialsDialog } from "./student-credentials-dialog"
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
@@ -58,6 +46,8 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Label } from "@/components/ui/label"
 import { motion, AnimatePresence } from "framer-motion"
+import { StudentClassChart } from "./student-class-chart"
+import { WeeklyProgressChart } from "./weekly-progress-chart"
 
 interface StudentManagementProps {
   language?: "en" | "hi" | "te"
@@ -74,91 +64,6 @@ export interface Student { // Export the interface
   studentId?: string
   username?: string // Add username to the Student interface
   status: "active" | "inactive"
-}
-
-// --- Chart Components Moved Inside ---
-
-// 1. Student Class Chart
-interface StudentClassChartProps {
-  students: Student[];
-}
-
-function StudentClassChart({ students }: StudentClassChartProps) {
-  // Process user data to count students per class
-  const data = students.reduce((acc, user) => {
-    const existingClass = acc.find(item => item.name === user.class);
-    if (existingClass) {
-      existingClass.total += 1;
-    } else {
-      acc.push({ name: user.class, total: 1 });
-    }
-    return acc;
-  }, [] as { name: string; total: number }[]).sort((a, b) => a.name.localeCompare(b.name)); // Sort classes alphabetically
-
-  return (
-    <ResponsiveContainer width="100%" height={350}>
-      <BarChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis
-          dataKey="name"
-          stroke="#888888"
-          fontSize={12}
-          tickLine={false}
-          axisLine={false}
-        />
-        <YAxis
-          stroke="#888888"
-          fontSize={12}
-          tickLine={false}
-          axisLine={false}
-          allowDecimals={false}
-        />
-        <Tooltip />
-        <Bar dataKey="total" fill="#adfa1d" radius={[4, 4, 0, 0]} />
-      </BarChart>
-    </ResponsiveContainer>
-  )
-}
-
-// 2. Weekly Progress Chart
-interface WeeklyProgressChartProps {
-  students: Student[];
-}
-
-const formatDate = (date: Date): string => {
-  return date.toISOString().split('T')[0];
-};
-
-function WeeklyProgressChart({ students }: WeeklyProgressChartProps) {
-  const last7DaysData = Array.from({ length: 7 }).map((_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    return {
-      date: formatDate(d),
-      day: d.toLocaleDateString('en-US', { weekday: 'short' }),
-      newStudents: 0,
-    };
-  }).reverse();
-
-  students.forEach(student => {
-    const dayData = last7DaysData.find(d => d.date === student.joinDate);
-    if (dayData) {
-      dayData.newStudents += 1;
-    }
-  });
-
-  return (
-    <ResponsiveContainer width="100%" height={350}>
-      <LineChart data={last7DaysData}>
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="day" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-        <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} allowDecimals={false} />
-        <Tooltip />
-        <Legend />
-        <Line type="monotone" dataKey="newStudents" name="New Students" stroke="#8884d8" strokeWidth={2} />
-      </LineChart>
-    </ResponsiveContainer>
-  )
 }
 
 export function StudentManagement({ language = "en" }: StudentManagementProps) {
@@ -680,7 +585,6 @@ export function StudentManagement({ language = "en" }: StudentManagementProps) {
         <div className="grid gap-8 md:grid-cols-2 mb-8">
           <div>
             <h3 className="text-lg font-semibold mb-2">Students per Class</h3>
-            {/* The chart component expects `id`, `name`, and `class`. The `students` array has these. */}
             <StudentClassChart students={students} />
           </div>
           <div>
